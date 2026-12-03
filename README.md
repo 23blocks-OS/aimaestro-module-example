@@ -19,7 +19,7 @@ and company brains are modules. The contract is in AI Maestro's
 1. **Declare it.** What the module adds goes under `provides` in the manifest: `routes`, `lifecycle`, `deviceKeys`,
    `agentTypeParts`, `capabilities`, `services`. AI Maestro uses only what is declared, and refuses two modules that
    claim the same route or capability.
-2. **Use only `host`.** `createParts(host)` gets the host API: agents, hosts, messages to chat, voice, canvas,
+2. **Use only `host`.** `createParts(host)` gets the host API: agents, hosts, lines in an agent's chat, voice, canvas,
    memory, secrets (only names you declared), capabilities, mesh feeds, other modules' services, a log and a data
    folder. Never import AI Maestro's files: they change, and `host` does not.
 3. **Fail alone.** If `createParts` throws or takes longer than 30 seconds, AI Maestro runs without your module and
