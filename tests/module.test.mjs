@@ -33,3 +33,17 @@ test('it reports its capability with a reason', async () => {
   const parts = await createParts(fakeHost({ name: 'hello' }))
   assert.deepEqual(await parts.capabilities(), { hello: { can: true, why: 'the default greeting' } })
 })
+
+test('its Settings panel saves a greeting that the route then uses', async () => {
+  const host = fakeHost({ name: 'hello' })
+  const parts = await createParts(host)
+  let html = ''
+  const res = { writeHead() {}, end: (b) => { html = String(b) } }
+  const post = Object.assign([Buffer.from('greeting=Buenas')], { method: 'POST' })
+  assert.equal(await parts.handleRequest(post, res, '/api/hello/settings'), true)
+  assert.match(html, /value="Buenas"/)
+  let body
+  await parts.handleRequest({ method: 'GET' }, { writeHead() {}, end: (b) => { body = JSON.parse(b) } }, '/api/hello/agents')
+  assert.equal(body.greeting, 'Buenas')
+  assert.deepEqual(await parts.capabilities(), { hello: { can: true, why: 'a custom greeting is set' } })
+})

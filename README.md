@@ -11,14 +11,15 @@ and company brains are modules. The contract is in AI Maestro's
 | File | What it does |
 |---|---|
 | `aimaestro-module.json` | The manifest. AI Maestro reads it before it runs any code. |
-| `index.mjs` | `createParts(host)`: one route (`GET /api/hello/agents`), one capability (`hello`), a start and a stop. |
+| `index.mjs` | `createParts(host)`: one route (`GET /api/hello/agents`), one capability (`hello`), a Settings panel (`/api/hello/settings`, kept in `host.dataDir()`), a start and a stop. |
 | `tests/module.test.mjs` | Tests against AI Maestro's fake host (`module-kit/fake-host.mjs`). |
 
 ## The three rules
 
 1. **Declare it.** What the module adds goes under `provides` in the manifest: `routes`, `lifecycle`, `deviceKeys`,
    `agentTypeParts`, `capabilities`, `services`. AI Maestro uses only what is declared, and refuses two modules that
-   claim the same route or capability.
+   claim the same route or capability. A Settings panel (`settings`) is one of your own pages: Settings → Modules shows
+   it in a frame.
 2. **Use only `host`.** `createParts(host)` gets the host API: agents, hosts, lines in an agent's chat, voice, canvas,
    memory, secrets (only names you declared), capabilities, mesh feeds, other modules' services, a log and a data
    folder. Never import AI Maestro's files: they change, and `host` does not.
