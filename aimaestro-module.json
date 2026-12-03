@@ -1,0 +1,15 @@
+{
+  "module": 1,
+  "name": "hello",
+  "version": "1.0.0",
+  "label": "Hello",
+  "description": "An example AI Maestro Module: one route, one capability, a start and a stop",
+  "entry": "index.mjs",
+  "requires": { "hostApi": 1 },
+  "optional": { "secrets": ["HELLO_GREETING"] },
+  "provides": {
+    "routes": ["/api/hello/"],
+    "lifecycle": true,
+    "capabilities": ["hello"]
+  }
+}
